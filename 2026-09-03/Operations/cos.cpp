@@ -1,9 +1,7 @@
-double add(double a, double b);
-double multiply(double a, double b);
+double subtract(double a, double b);
 double divide(double a, double b);
-double factorial(int n);
 double sin(double theta);
-
-double cos(double theta) {
-   return sin(add(theta, 90.0));
+double cos(double theta){
+    double PI = 3.1415;
+    return sin(subtract(divide(PI, 2.0), theta));
 }

@@ -9,9 +9,13 @@ double divide(double a, double b);
 int factorial(int n);
 int combination(int n, int r);
 int permute(int n, int r);
-double sin(double theta);
-double cos(double theta);
-double tan(double theta);
+double sin(double theta, int choice);
+double cos(double theta, int choice);
+double tan(double theta, int choice);
+double cosec(double theta, int choice);
+double sec(double theta, int choice);
+double cot(double theta, int choice);
+long long power(long long base, int exp);
 
 using namespace std;
 int main(){
@@ -19,9 +23,9 @@ int main(){
 
     cout << "\n------------------------------------------\nWelcome to the C++ Operations Program!\n" << endl;
     cout << "Please select an operation(its number):\n-----------------------------------------\n" << endl;
-    cout << "1. Addition|"<<"2. Subtraction|"<<"3. Multiplication|" <<"4. Division" << endl;
-    cout << "5. Factorial|"<<"6. Combination|"<<"7. Permutation" << endl;
-    cout << "8. Sine|"<<"9. Cosine|"<<"10. Tangent" << endl;
+    cout << "1. Addition|"<<"2. Subtraction|"<<"3. Multiplication|" <<"4. Division|" <<"5. Power" << endl;
+    cout << "6. Factorial|"<<"7. Combination|"<<"8. Permutation" << endl;
+    cout << "9. Sine|"<<"10. Cosine|"<<"11. Tangent|"<<"12. Cosecant|"<<"13. Secant|"<<"14. Cotangent" << endl;
 
     cin >> operation;
 
@@ -55,6 +59,14 @@ int main(){
             break;
         }
         case 5: {
+            long long base;
+            int exp;
+            cout << "Enter the base and exponent for power calculation: ";
+            cin >> base >> exp;
+            cout << "Result: " << power(base, exp) << endl;
+            break;
+        }
+        case 6: {
             int n;
             cout << "Enter a number to calculate its factorial: ";
             cin >> n;
@@ -65,7 +77,7 @@ int main(){
             }
             break;
         }
-        case 6: {  
+        case 7: {  
             string nCr; 
             cout << "Enter n and r for combination (nCr): "; 
             std::getline(cin, nCr); 
@@ -88,7 +100,7 @@ int main(){
 
 
         }
-        case 7: {
+        case 8: {
             string nPr; 
             cout << "Enter n and r for permutation (nPr): "; 
             std::getline(cin, nPr); 
@@ -108,25 +120,64 @@ int main(){
             } 
             break;
         }
-        case 8: {
-            double theta;
-            cout << "Enter an angle in degrees to calculate its sine: ";
-            cin >> theta;
-            cout << "Result: " << sin(theta) << endl;
-            break;
-        }
         case 9: {
             double theta;
-            cout << "Enter an angle in degrees to calculate its cosine: ";
+            cout << "Select 1 for degrees or 2 for radians: ";
+            int choice;
+            cin >> choice;
+            cout << "Enter an angle in your chosen unit to calculate its sine: ";
             cin >> theta;
-            cout << "Result: " << cos(theta) << endl;
+            cout << "Result: " << sin(theta,choice) << endl;
             break;
         }
         case 10: {
             double theta;
-            cout << "Enter an angle in degrees to calculate its tangent: ";
+            cout << "Select 1 for degrees or 2 for radians: ";
+            int choice;
+            cin >> choice;
+            cout << "Enter an angle in your chosen unit to calculate its cosine: ";
             cin >> theta;
-            cout << "Result: " << tan(theta) << endl;
+            cout << "Result: " << cos(theta, choice) << endl;
+            break;
+        }
+        case 11: {
+            double theta;
+            cout << "Select 1 for degrees or 2 for radians: ";
+            int choice;
+            cin >> choice;
+            cout << "Enter an angle in your chosen unit to calculate its tangent: ";
+            cin >> theta;
+            cout << "Result: " << tan(theta, choice) << endl;
+            break;
+        }
+        case 12: {
+            double theta;
+            cout << "Select 1 for degrees or 2 for radians: ";
+            int choice;
+            cin >> choice;
+            cout << "Enter an angle in your chosen unit to calculate its cosecant: ";
+            cin >> theta;
+            cout << "Result: " << cosec(theta, choice) << endl;
+            break;
+        }
+        case 13: {
+            double theta;
+            cout << "Select 1 for degrees or 2 for radians: ";
+            int choice;
+            cin >> choice;
+            cout << "Enter an angle in your chosen unit to calculate its secant: ";
+            cin >> theta;
+            cout << "Result: " << sec(theta, choice) << endl;
+            break;
+        }
+        case 14: {
+            double theta;
+            cout << "Select 1 for degrees or 2 for radians: ";
+            int choice;
+            cin >> choice;
+            cout << "Enter an angle in your chosen unit to calculate its cotangent: ";
+            cin >> theta;
+            cout << "Result: " << cot(theta, choice) << endl;
             break;
         }
         default:
